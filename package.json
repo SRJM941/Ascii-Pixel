@@ -1,0 +1,15 @@
+{
+  "name": "ascii-pixel-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Browser-based ASCII/pixel art renderer for images and videos.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

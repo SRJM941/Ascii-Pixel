@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ascii-Pixel | Pixels to Characters</title>
+    <meta
+      name="description"
+      content="Turn images and videos into colourful ASCII art, right in your browser."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>🎨 Ascii-Pixel</h1>
+      <p>Turning pixels into colourful characters — right in your browser.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="controls" aria-label="Controls">
+        <div class="mode-switch" role="tablist" aria-label="Input mode">
+          <button type="button" class="mode-btn active" data-mode="image" role="tab" aria-selected="true">
+            🖼️ Image
+          </button>
+          <button type="button" class="mode-btn" data-mode="video" role="tab" aria-selected="false">
+            🎬 Video
+          </button>
+        </div>
+
+        <div class="control-row">
+          <label for="file-input" class="file-label" id="file-label">Upload your own photo</label>
+          <input id="file-input" type="file" accept="image/*" />
+          <button type="button" id="reset-default" title="Restore default photo">↩ Reset to default</button>
+        </div>
+
+        <div class="control-row">
+          <label for="cols-range">Resolution (columns): <span id="cols-value">110</span></label>
+          <input id="cols-range" type="range" min="40" max="220" step="5" value="110" />
+        </div>
+
+        <div class="control-row">
+          <label>
+            <input id="color-toggle" type="checkbox" checked />
+            Preserve original colours
+          </label>
+          <label>
+            <input id="invert-toggle" type="checkbox" />
+            Invert brightness
+          </label>
+        </div>
+
+        <div class="control-row video-controls" hidden>
+          <button type="button" id="play-pause">⏸ Pause</button>
+          <span id="video-status" class="status-text"></span>
+        </div>
+
+        <div class="control-row">
+          <button type="button" id="download-btn">⬇ Download PNG</button>
+        </div>
+      </section>
+
+      <section class="preview" aria-label="ASCII preview">
+        <canvas id="ascii-canvas"></canvas>
+        <p id="empty-state" class="empty-state" hidden>
+          Select "Video" mode and upload a video file to see it rendered as ASCII art.
+        </p>
+      </section>
+    </main>
+
+    <!-- Hidden media elements used as the pixel source for conversion -->
+    <img id="source-image" alt="" hidden crossorigin="anonymous" />
+    <video id="source-video" hidden playsinline muted loop></video>
+
+    <footer class="app-footer">
+      <p>Made with ❤️ and JavaScript · <a href="https://github.com/SRJM941/Ascii-Pixel" target="_blank" rel="noopener">Source on GitHub</a></p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

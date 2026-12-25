@@ -32,10 +32,48 @@
 
 ### 🛠️ Built With
 
-- Python
-- OpenCV
-- NumPy
-- Pygame
+- JavaScript · HTML5 Canvas · Vite (web app)
+- Python · OpenCV · NumPy · Pygame (desktop scripts)
+
+---
+
+## 🌐 Web App (Image & Video → ASCII, in the browser)
+
+A static web app that converts a photo or a user-selected video into colourful ASCII art live on `<canvas>` — no server, no uploads, everything runs locally in your browser.
+
+- Loads a default sample photo on start, with an option to upload your own photo.
+- Switch to **Video** mode and upload your own video file to see it rendered as animated ASCII.
+- Adjustable resolution (columns), colour/greyscale toggle, brightness inversion, and PNG export.
+
+### Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the printed `http://localhost:5173/` URL.
+
+### Build
+
+```bash
+npm run build   # outputs to dist/, base path set for GitHub Pages
+npm run preview -- --base=/Ascii-Pixel/   # preview the production build locally
+```
+
+### Deploy to GitHub Pages
+
+Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the app and publishes `dist/` via GitHub Pages (Actions-based deployment). Enable it once under the repo's **Settings → Pages → Source → GitHub Actions**. The live site is served at:
+
+```
+https://<github-username>.github.io/Ascii-Pixel/
+```
+
+---
+
+## 🐍 Desktop Scripts (Python + OpenCV + Pygame)
+
+`ascii_video.py` / `colour_eye.py` / `eye.py` render a local video file (`eye.mp4`) as ASCII art in a Pygame window.
 
 ### 🚀 Run Locally
 

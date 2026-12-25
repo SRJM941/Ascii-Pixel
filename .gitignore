@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Python virtual environment
+.venv/
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+*.log
